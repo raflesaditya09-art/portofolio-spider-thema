@@ -66,10 +66,7 @@ export default function ProjectManager() {
         title: form.title.trim(),
         description: form.description.trim(),
         link_url: form.link_url.trim() || null,
-        tags: form.tags
-          .split(",")
-          .map((t) => t.trim().toUpperCase())
-          .filter(Boolean),
+        tags: form.tags.split(",").map((t) => t.trim().toUpperCase()).filter(Boolean),
         status: form.status,
         sort_order: Number(form.sort_order) || 0,
         image_url: image_url || null,
@@ -108,29 +105,16 @@ export default function ProjectManager() {
         </div>
         <div className="form-group">
           <label>DESKRIPSI</label>
-          <textarea
-            rows="3"
-            value={form.description}
-            onChange={set("description")}
-          />
+          <textarea rows="3" value={form.description} onChange={set("description")} />
         </div>
         <div className="admin-grid">
           <div className="form-group">
             <label>LINK PROJECT (opsional)</label>
-            <input
-              type="url"
-              value={form.link_url}
-              onChange={set("link_url")}
-              placeholder="https://..."
-            />
+            <input type="url" value={form.link_url} onChange={set("link_url")} placeholder="https://..." />
           </div>
           <div className="form-group">
             <label>TAG (pisahkan dengan koma)</label>
-            <input
-              value={form.tags}
-              onChange={set("tags")}
-              placeholder="HTML, CSS, REACT"
-            />
+            <input value={form.tags} onChange={set("tags")} placeholder="HTML, CSS, REACT" />
           </div>
           <div className="form-group">
             <label>STATUS</label>
@@ -142,20 +126,12 @@ export default function ProjectManager() {
           </div>
           <div className="form-group">
             <label>URUTAN</label>
-            <input
-              type="number"
-              value={form.sort_order}
-              onChange={set("sort_order")}
-            />
+            <input type="number" value={form.sort_order} onChange={set("sort_order")} />
           </div>
         </div>
         <div className="form-group">
           <label>FOTO PROJECT</label>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(e) => setFile(e.target.files[0] || null)}
-          />
+          <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files[0] || null)} />
           {form.image_url && !file && (
             <img className="admin-preview" src={form.image_url} alt="preview" />
           )}
@@ -163,20 +139,10 @@ export default function ProjectManager() {
 
         <div className="admin-form-actions">
           <button className="btn-submit" disabled={busy}>
-            {busy
-              ? "MENYIMPAN..."
-              : editingId
-                ? "SIMPAN PERUBAHAN"
-                : "TAMBAH PROJECT"}
+            {busy ? "MENYIMPAN..." : editingId ? "SIMPAN PERUBAHAN" : "TAMBAH PROJECT"}
           </button>
           {editingId && (
-            <button
-              type="button"
-              className="btn-project btn-detail"
-              onClick={reset}
-            >
-              Batal
-            </button>
+            <button type="button" className="btn-project btn-detail" onClick={reset}>Batal</button>
           )}
         </div>
         {msg && <p className="admin-msg">{msg}</p>}
@@ -190,22 +156,10 @@ export default function ProjectManager() {
             {p.image_url && <img src={p.image_url} alt="" />}
             <div className="admin-row-info">
               <strong>{p.title}</strong>
-              <small>
-                {p.status} · urutan {p.sort_order}
-              </small>
+              <small>{p.status} · urutan {p.sort_order}</small>
             </div>
-            <button
-              className="btn-project btn-detail"
-              onClick={() => startEdit(p)}
-            >
-              Edit
-            </button>
-            <button
-              className="btn-project btn-link"
-              onClick={() => handleDelete(p)}
-            >
-              Hapus
-            </button>
+            <button className="btn-project btn-detail" onClick={() => startEdit(p)}>Edit</button>
+            <button className="btn-project btn-link" onClick={() => handleDelete(p)}>Hapus</button>
           </div>
         ))}
       </section>

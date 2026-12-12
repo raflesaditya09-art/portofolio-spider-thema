@@ -101,3 +101,20 @@ Tambahkan dua Environment Variables di Vercel (`VITE_SUPABASE_URL`, `VITE_SUPABA
 lalu deploy. `vercel.json` sudah menangani rute `/login` dan `/admin`.
 
 Kalau `.env` belum diisi, website tetap jalan memakai data project bawaan.
+
+### Skill yang bisa dikelola dari admin
+Jalankan `supabase/skills.sql` sekali di Supabase SQL Editor (setelah `schema.sql`).
+Setelah itu di `/admin` ada tab **Skill**: tambah/edit/hapus skill dan kategori,
+atur level (%), urutan, dan icon (class Font Awesome, mis. `fa-brands fa-python`).
+Kalau SQL ini belum dijalankan, website memakai daftar skill bawaan.
+
+---
+
+## Cara pakai singkat (versi final)
+1. Ekstrak zip, buka folder yang berisi `package.json` di VS Code.
+2. Terminal: `npm install` lalu `npm run dev` (file `.env` sudah disertakan).
+3. Buka `http://localhost:5173/` (website) atau `/login` (admin).
+4. Upload ke GitHub: `git init`, `git add .`, `git commit -m "versi final"`,
+   `git branch -M main`, `git remote add origin <url-repo>`, `git push -u origin main --force`.
+   File `.env` otomatis tidak ikut ter-upload (sudah ada di `.gitignore`).
+5. Di Vercel isi Environment Variables `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`.

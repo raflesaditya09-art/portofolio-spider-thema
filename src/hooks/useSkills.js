@@ -4,11 +4,9 @@ import { FALLBACK_SKILL_CATEGORIES, FALLBACK_SKILLS } from "../data/skills";
 
 export function useSkills() {
   const [categories, setCategories] = useState(
-    isSupabaseConfigured ? [] : FALLBACK_SKILL_CATEGORIES,
+    isSupabaseConfigured ? [] : FALLBACK_SKILL_CATEGORIES
   );
-  const [skills, setSkills] = useState(
-    isSupabaseConfigured ? [] : FALLBACK_SKILLS,
-  );
+  const [skills, setSkills] = useState(isSupabaseConfigured ? [] : FALLBACK_SKILLS);
   const [loading, setLoading] = useState(isSupabaseConfigured);
   const [error, setError] = useState("");
 
@@ -16,16 +14,8 @@ export function useSkills() {
     if (!isSupabaseConfigured) return;
     setLoading(true);
     const [c, s] = await Promise.all([
-      supabase
-        .from("skill_categories")
-        .select("*")
-        .order("sort_order")
-        .order("created_at"),
-      supabase
-        .from("skills")
-        .select("*")
-        .order("sort_order")
-        .order("created_at"),
+      supabase.from("skill_categories").select("*").order("sort_order").order("created_at"),
+      supabase.from("skills").select("*").order("sort_order").order("created_at"),
     ]);
     const err = c.error || s.error;
     if (err) {
@@ -53,7 +43,7 @@ export function useSkills() {
           items: skills.filter((s) => s.category_id === cat.id),
         }))
         .filter((cat) => cat.items.length > 0),
-    [categories, skills],
+    [categories, skills]
   );
 
   return { categories, skills, grouped, loading, error, reload };

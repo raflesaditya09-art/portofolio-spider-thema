@@ -139,8 +139,7 @@ export default function Project() {
           rel="noreferrer"
           className="btn-github"
         >
-          <i className="fa-brands fa-github"></i> Lihat Project Lengkap di
-          GitHub
+          <i className="fa-brands fa-github"></i> Lihat Project Lengkap di GitHub
         </a>
       </div>
     </section>

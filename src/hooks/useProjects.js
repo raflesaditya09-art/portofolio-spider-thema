@@ -4,7 +4,7 @@ import { FALLBACK_PROJECTS } from "../data/projects";
 
 export function useProjects() {
   const [projects, setProjects] = useState(
-    isSupabaseConfigured ? [] : FALLBACK_PROJECTS,
+    isSupabaseConfigured ? [] : FALLBACK_PROJECTS
   );
   const [loading, setLoading] = useState(isSupabaseConfigured);
   const [error, setError] = useState("");
